@@ -103,7 +103,7 @@ export const FORMATIONS = {
 
 export const TUNING = {
   playerRadius: 13,
-  ballRadius: 7,
+  ballRadius: 8,
   walkSpeed: 152,
   sprintSpeed: 218,
   keeperSpeed: 178,

@@ -308,22 +308,27 @@ function drawBall(ctx, state) {
     ctx.stroke();
   }
   const by = b.y - b.z;
+  // Soft halo so the ball reads against any stripe, even at speed.
+  ctx.fillStyle = 'rgba(255,255,255,0.22)';
+  ctx.beginPath();
+  ctx.arc(b.x, by, 11 * scale, 0, Math.PI * 2);
+  ctx.fill();
   ctx.fillStyle = '#ffffff';
   ctx.beginPath();
-  ctx.arc(b.x, by, 7 * scale, 0, Math.PI * 2);
+  ctx.arc(b.x, by, 8 * scale, 0, Math.PI * 2);
   ctx.fill();
   ctx.strokeStyle = '#0f172a';
-  ctx.lineWidth = 1.2;
+  ctx.lineWidth = 1.4;
   ctx.stroke();
   // Pentagon spots.
   ctx.fillStyle = '#0f172a';
   ctx.beginPath();
-  ctx.arc(b.x, by, 2.4 * scale, 0, Math.PI * 2);
+  ctx.arc(b.x, by, 2.7 * scale, 0, Math.PI * 2);
   ctx.fill();
   for (let i = 0; i < 4; i++) {
     const a = (i / 4) * Math.PI * 2 + 0.6;
     ctx.beginPath();
-    ctx.arc(b.x + Math.cos(a) * 4.6 * scale, by + Math.sin(a) * 4.6 * scale, 1.3 * scale, 0, Math.PI * 2);
+    ctx.arc(b.x + Math.cos(a) * 5.2 * scale, by + Math.sin(a) * 5.2 * scale, 1.5 * scale, 0, Math.PI * 2);
     ctx.fill();
   }
 }
